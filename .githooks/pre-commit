@@ -1,0 +1,14 @@
+#!/bin/sh
+# Stops a commit that would save a password, token or login in git for good.
+# Looks for a name like WIFI_PASS or token2 that gets a text between quotes:
+#   #define NAME "text"     NAME = "text"     NAME[] = "text"
+name='[A-Z0-9_]*(PASS|PWD|TOKEN|SECRET|USER|LOGIN)[A-Z0-9_]*'
+found=$(git diff --cached --no-color --no-ext-diff -U0 | grep -E '^\+' |
+  grep -iE "(#[[:space:]]*define[[:space:]]+$name[[:space:]]+\(?|$name[[:space:]]*(\[[^]]*\])?[[:space:]]*=[[:space:]]*)\"[^\"]+\"" |
+  sed 's/".*/"..."/')
+if [ -n "$found" ]; then
+  echo "Not committed. These lines look like they hold a login or token:"
+  echo "$found"
+  echo "Empty the value first. Logins are typed on the screen itself."
+  exit 1
+fi

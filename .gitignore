@@ -1,0 +1,16 @@
+# Built files and packages
+build/
+*.zip
+*.bin
+*.elf
+
+# Older copies, which can hold a WiFi password or Dexcom login
+*old*/
+secrets.h
+.env*
+
+# Personal and system files
+.claude/settings.local.json
+CLAUDE.local.md
+.DS_Store
+__pycache__/
